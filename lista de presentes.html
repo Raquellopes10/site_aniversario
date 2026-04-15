@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Presentes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+      color: #4B2C2C;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .categoria {
+      margin-bottom: 40px;
+    }
+
+    .categoria h2 {
+      border-bottom: 2px solid #E6B8B8;
+      color: #7C3A3A;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .presentes-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .presente {
+      background-color: #fff;
+      border: 1px solid #F3CFCF;
+      border-radius: 8px;
+      width: 180px;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .presente img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .presente h3 {
+      font-size: 16px;
+      margin: 10px 0 5px;
+    }
+
+    .presente p {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    .btn {
+      background-color: #D49DA0;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      padding: 8px 10px;
+      margin: 4px;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      background-color: #bbb;
+      cursor: not-allowed;
+    }
+
+    /*menu responsivo*/
+.header {
+  background-color: white;
+  box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, .1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0; /* Adicione um pouco de padding para melhorar a aparência */
+    
+    }
+    
+    .header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color: #f7f7f7;
+  }
+    
+    .header li a {
+    display: block;
+    padding: 20px 20px;
+    border-right: 1px solid white;
+    text-decoration: none;
+    color: #B76E79;
+    font-size: 18px;
+    
+    }
+    
+    .header li a:hover,
+    .header .menu-btn:hover {
+    background-color:rgba(200, 200, 200, 0.2);
+    border-radius: 20px;
+    }
+    
+    .header .logo {
+    display: block;
+    float: left;
+    padding: 3px 20px;
+    text-decoration: none;
+    }
+    
+    /* menu */
+    
+    .header .menu {
+    clear: both;
+    max-height: 0;
+    transition: max-height .2s ease-out;
+    }
+    
+    /* menu icon */
+    
+    .header .menu-icon {
+    cursor: pointer;
+    display: inline-block;
+    float: right;
+    padding: 28px 20px;
+    position: relative;
+    user-select: none;
+    }
+    
+    .header .menu-icon .navicon {
+    background: #333;
+    display: block;
+    height: 2px;
+    position: relative;
+    transition: background .2s ease-out;
+    width: 18px;
+    }
+    
+    .header .menu-icon .navicon:before,
+    .header .menu-icon .navicon:after {
+    background: #333;
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .2s ease-out;
+    width: 100%;
+    }
+    
+    .header .menu-icon .navicon:before {
+    top: 5px;
+    }
+    
+    .header .menu-icon .navicon:after {
+    top: -5px;
+    }
+    
+    /* menu btn */
+    
+    .header .menu-btn {
+    display: none;
+    }
+    
+    .header .menu-btn:checked ~ .menu {
+    max-height: 100%;
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon {
+    background: transparent;
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon:before {
+    transform: rotate(-45deg);
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon:after {
+    transform: rotate(45deg);
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
+    .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
+    top: 0;
+    }
+    
+    /* 48em = 768px */
+    
+    @media (min-width: 1370px) {
+    .header li {
+      float: left;
+    }
+    .header li a {
+      padding: 20px 30px;
+    }
+    .header .menu {
+      clear: none;
+      float: right;
+      max-height: none;
+    }
+    .header .menu-icon {
+      display: none;
+    }
+    }
+
+   /* Modal estilizado */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.modal-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #4B2C2C;
+}
+
+.modal .btn.cancelar {
+  background-color: #bbb;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <input class="menu-btn" type="checkbox" id="menu-btn" />
+    <label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
+    <ul class="menu">
+      <li><a href="aniversariante.html">Home</a></li>
+        <li><a href="info.html">Aniversário</a></li>
+        <li><a href="lista de presentes.html">Lista de Presentes</a></li>
+        <li><a href="confirma_presenca.html">Confirmar Presença</a></li>
+    </ul>
+</div>
+  <h1>Lista de Presentes</h1>
+
+  <div class="categoria">
+    <h2></h2>
+    <div class="presentes-container" id="joias"></div>
+  </div>
+
+  <div class="categoria">
+    <h2></h2>
+    <div class="presentes-container" id="beleza"></div>
+  </div>
+
+  <!-- Modal de Confirmação -->
+<div id="confirmacaoModal" class="modal">
+  <div class="modal-content">
+    <p>Você tem certeza que deseja reservar este presente?</p>
+    <button id="confirmarBtn" class="btn">Confirmar</button>
+    <button id="cancelarBtn" class="btn cancelar">Cancelar</button>
+  </div>
+</div>
+
+
+  <script>
+    const API_URL = 'http://localhost:8080/presentes';
+
+    async function carregarPresentes() {
+      const resposta = await fetch(API_URL);
+      const presentes = await resposta.json();
+
+      const categorias = {
+        'Joias & Acessórios': document.getElementById('joias'),
+        'Beleza': document.getElementById('beleza')
+      };
+
+      Object.values(categorias).forEach(container => container.innerHTML = '');
+
+      presentes.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'presente';
+        card.innerHTML = `
+  <img src="${p.imagemUrl}" alt="${p.nome}">
+  <h3>${p.nome}</h3>
+  <p>R$ ${p.preco}</p>
+  <button class="btn" ${p.reservado ? 'disabled' : ''} onclick="reservarPresente(${p.id}, this)">
+    ${p.reservado ? 'Reservado' : 'Reservar'}
+  </button>
+`;
+
+        const container = categorias[p.categoria] || categorias['Beleza'];
+        container.appendChild(card);
+      });
+    }
+
+    function comprar(nome) {
+      alert("Abriria link de compra para: " + nome);
+    }
+
+    let idSelecionado = null;
+let botaoSelecionado = null;
+
+function reservarPresente(id, botao) {
+
+  idSelecionado = id;
+  botaoSelecionado = botao;
+
+  
+  document.getElementById('confirmacaoModal').style.display = 'block';
+}
+
+
+document.getElementById('confirmarBtn').addEventListener('click', async () => {
+  await fetch(`${API_URL}/${idSelecionado}`, { method: 'PUT' });
+  botaoSelecionado.innerText = 'Reservado';
+  botaoSelecionado.disabled = true;
+  fecharModal();
+});
+
+
+document.getElementById('cancelarBtn').addEventListener('click', fecharModal);
+
+function fecharModal() {
+  document.getElementById('confirmacaoModal').style.display = 'none';
+}
+
+
+
+    carregarPresentes();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    text-align: center;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('/assets/te.jpg_page-0001.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.2); /* Corrigido */
+    z-index: 1;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    color: #F7E7CE;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+h1, p, h2 {
+    position: relative;
+    z-index: 2;
+    color: #a06f7e;
+}
+
+h1 {
+    font-size: clamp(28px, 7vw, 60px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-family: 'Italiana', serif;
+}
+
+p {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: white;
+    border: 2px solid #B76E79;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+    color: #B76E79;
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+button img {
+    width: 30px;
+    height: 30px;
+}
+
+.site-link {
+    margin-top: 25px;
+    font-size: clamp(14px, 3.5vw, 20px);
+}
+
+#music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 192, 203, 0.4); /* rosinha transparente */
+    border: 2px solid #ffc0cb; /* rosa claro */
+    font-size: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    color: #fff;
+    backdrop-filter: blur(5px);
+    transition: background 0.3s, transform 0.3s;
+}
+
+#music-control:hover {
+    background: rgba(255, 192, 203, 0.6); /* mais forte no hover */
+    transform: scale(1.05);
+}
+
+.info{
+    opacity: 0.5; /* Vai de 0 (totalmente transparente) até 1 (opaco) */
+}

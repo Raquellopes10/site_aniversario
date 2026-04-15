@@ -1,0 +1,364 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 70px;
+  /* Ajuste conforme a altura do menu */
+  background-color: #f5f5f5;
+}
+
+/*menu responsivo*/
+.header {
+  background-color: white;
+  box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, .1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 10px 0;
+  /* Adicione um pouco de padding para melhorar a aparência */
+
+}
+
+.header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background-color: white;
+}
+
+.header li a {
+  display: block;
+  padding: 20px 20px;
+  border-right: 1px solid white;
+  text-decoration: none;
+  color: #B76E79;
+  font-size: 18px;
+
+}
+
+.header li a:hover,
+.header .menu-btn:hover {
+  background-color: #ccc;
+}
+
+.header .logo {
+  display: block;
+  float: left;
+  padding: 3px 20px;
+  text-decoration: none;
+}
+
+/* menu */
+
+.header .menu {
+  clear: both;
+  max-height: 0;
+  transition: max-height .2s ease-out;
+}
+
+/* menu icon */
+
+.header .menu-icon {
+  cursor: pointer;
+  display: inline-block;
+  float: right;
+  padding: 28px 20px;
+  position: relative;
+  user-select: none;
+}
+
+.header .menu-icon .navicon {
+  background: #333;
+  display: block;
+  height: 2px;
+  position: relative;
+  transition: background .2s ease-out;
+  width: 18px;
+}
+
+.header .menu-icon .navicon:before,
+.header .menu-icon .navicon:after {
+  background: #333;
+  content: '';
+  display: block;
+  height: 100%;
+  position: absolute;
+  transition: all .2s ease-out;
+  width: 100%;
+}
+
+.header .menu-icon .navicon:before {
+  top: 5px;
+}
+
+.header .menu-icon .navicon:after {
+  top: -5px;
+}
+
+/* menu btn */
+
+.header .menu-btn {
+  display: none;
+}
+
+.header .menu-btn:checked~.menu {
+  max-height: 100%;
+}
+
+.header .menu-btn:checked~.menu-icon .navicon {
+  background: transparent;
+}
+
+.header .menu-btn:checked~.menu-icon .navicon:before {
+  transform: rotate(-45deg);
+}
+
+.header .menu-btn:checked~.menu-icon .navicon:after {
+  transform: rotate(45deg);
+}
+
+.header .menu-btn:checked~.menu-icon:not(.steps) .navicon:before,
+.header .menu-btn:checked~.menu-icon:not(.steps) .navicon:after {
+  top: 0;
+}
+
+/* 48em = 768px */
+
+@media (min-width: 1370px) {
+  .header li {
+    float: left;
+  }
+
+  .header li a {
+    padding: 20px 30px;
+  }
+
+  .header .menu {
+    clear: none;
+    float: right;
+    max-height: none;
+  }
+
+  .header .menu-icon {
+    display: none;
+  }
+}
+
+.aniversario,
+.im {
+  background-image: url(/assets/ekaterina-shevchenko-ZLTlHeKbh04-unsplash.jpg);
+  background-size: cover;
+  /* Ajusta o tamanho da imagem */
+  background-position: center;
+  /* Centraliza a imagem */
+  background-repeat: no-repeat;
+  /* Evita que a imagem se repita */
+  display: flex;
+  border: 1px solid #d9a6a6;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  width: 80%;
+  height: 300px;
+  border-radius: 10px;
+  justify-content: left;
+  /* Centraliza o conteúdo horizontalmente */
+  margin: 50px auto;
+  /* Move a seção para baixo e centraliza na tela */
+  opacity: 0.8;
+}
+
+.titulo {
+  font-size: 40px;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.im {
+  max-width: 100%;
+}
+
+.categoria {
+  text-align: center;
+}
+
+.grid-cards {
+  display: flex;
+  /* Ou display: grid */
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 200px;
+  height: 45px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #B76E79;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.card p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #B76E79;
+}
+
+.container-cards {
+  display: flex;
+  justify-content: center;
+  /* Centraliza os itens */
+  flex-wrap: wrap;
+  /* Permite que os itens quebrem linha se necessário */
+  gap: 20px;
+  /* Espaço entre os cards */
+  align-items: stretch;
+  /* Faz com que os cards tenham a mesma altura */
+}
+
+.c-card {
+  padding: 1rem;
+  color: black;
+  box-shadow: 0 0 20px rgba(93, 93, 93, 0.2);
+  text-align: center;
+  width: 250px;
+  /* Ajuste a largura conforme necessário */
+  height: auto;
+  /* Para manter a proporção */
+  display: flex;
+  flex-direction: column;
+  /* Faz com que o conteúdo do card fique bem alinhado */
+  justify-content: space-between;
+}
+
+.c-card img {
+  border-radius: 1rem;
+  width: 100%;
+
+}
+
+.c-card h2 {
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  text-align: left;
+
+}
+
+.c-card p {
+  width: 20rem;
+  text-align: left;
+  padding: 0.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  width: 250px;
+  /* Ajuste conforme necessário */
+  margin: 15px;
+  /* Espaçamento entre os cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.c-midias {
+  display: flex;
+  justify-content: center;
+  /* Centraliza os botões */
+  gap: 8px;
+  /* Reduz o espaço entre os botões */
+  margin-top: 10px;
+}
+
+.cadastro,
+.reservar {
+  width: 40%;
+  height: 45px;
+  flex: none;
+  background-color: #ff758c;
+  /* Cor principal */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  /* Reduz tamanho */
+  border-radius: 6px;
+  /* Bordas menores */
+  font-size: 12px;
+  /* Reduz fonte */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+  text-align: center;
+  /* Ajusta tamanho ao texto */
+  min-width: 80px;
+  /* Garante um tamanho mínimo */
+}
+
+.cadastro:hover,
+.reservar:hover {
+  background-color: #ff5a72;
+}
+
+.cadastro:active,
+.reservar:active {
+  background-color: #e04e65;
+}
+
+.disabled {
+  background-color: #ccc !important;
+  /* Cinza para indicar inatividade */
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
+
+.modal {
+  display: none;
+  /* Começa oculto */
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.joias {
+  margin-top: 8px;
+  font-size: 30px;
+  color: #B76E79;
+  font-weight: bolder;
+  margin: 25px;
+
+}
+
+p{
+ font-weight: bolder;
+}

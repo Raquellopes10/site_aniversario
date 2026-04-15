@@ -1,0 +1,302 @@
+/*menu responsivo*/
+.header {
+    background-color: white;
+    box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, .1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0; /* Adicione um pouco de padding para melhorar a aparência */
+    
+    }
+    
+    .header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background-color:white;
+    }
+    
+    .header li a {
+    display: block;
+    padding: 20px 20px;
+    border-right: 1px solid white;
+    text-decoration: none;
+    color: #B76E79;
+    font-size: 18px;
+    
+    }
+    
+    .header li a:hover,
+    .header .menu-btn:hover {
+      background-color:rgba(200, 200, 200, 0.2);
+      border-radius: 20px;
+    }
+    
+    .header .logo {
+    display: block;
+    float: left;
+    padding: 3px 20px;
+    text-decoration: none;
+    }
+    
+    /* menu */
+    
+    .header .menu {
+    clear: both;
+    max-height: 0;
+    transition: max-height .2s ease-out;
+    }
+    
+    /* menu icon */
+    
+    .header .menu-icon {
+    cursor: pointer;
+    display: inline-block;
+    float: right;
+    padding: 28px 20px;
+    position: relative;
+    user-select: none;
+    }
+    
+    .header .menu-icon .navicon {
+    background: #333;
+    display: block;
+    height: 2px;
+    position: relative;
+    transition: background .2s ease-out;
+    width: 18px;
+    }
+    
+    .header .menu-icon .navicon:before,
+    .header .menu-icon .navicon:after {
+    background: #333;
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .2s ease-out;
+    width: 100%;
+    }
+    
+    .header .menu-icon .navicon:before {
+    top: 5px;
+    }
+    
+    .header .menu-icon .navicon:after {
+    top: -5px;
+    }
+    
+    /* menu btn */
+    
+    .header .menu-btn {
+    display: none;
+    }
+    
+    .header .menu-btn:checked ~ .menu {
+    max-height: 100%;
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon {
+    background: transparent;
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon:before {
+    transform: rotate(-45deg);
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon .navicon:after {
+    transform: rotate(45deg);
+    }
+    
+    .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
+    .header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
+    top: 0;
+    }
+    
+    /* 48em = 768px */
+    
+    @media (min-width: 1370px) {
+    .header li {
+      float: left;
+    }
+    .header li a {
+      padding: 20px 30px;
+    }
+    .header .menu {
+      clear: none;
+      float: right;
+      max-height: none;
+    }
+    .header .menu-icon {
+      display: none;
+    }
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      margin-top: 120px; /* mais espaço pro menu */
+    
+
+  }
+  
+  .container {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 600px;
+    width: calc(100% - 40px); /* Garante respiro lateral */
+    z-index: 10;
+    position: relative;
+    box-sizing: border-box; /* Inclui padding dentro da largura total */
+    margin: 0 auto; /* Centraliza horizontalmente */
+  }
+  
+  
+  h2 {
+      color: #B76E79;
+      font-size: 28px;
+      margin-bottom: 20px;
+  }
+  
+  p {
+      color: #555;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+  }
+  
+  .btn-confirmar {
+      background: #B76E79;
+      color: white;
+      padding: 16px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: background 0.3s;
+      text-decoration: none;
+      display: inline-block;
+  }
+  
+  .btn-confirmar:hover {
+      background: #a05d68;
+  }
+  
+  /* Responsividade extra (pra telas menores que 500px) */
+  @media (max-width: 500px) {
+      h2 {
+          font-size: 24px;
+      }
+      p {
+          font-size: 16px;
+      }
+      .btn-confirmar {
+          font-size: 18px;
+          padding: 14px 24px;
+      }
+  }
+  
+  /*petelas*/
+  .petala {
+    width: 12px;
+    height: 18px;
+    background: #a64d4d;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    transform: rotate(45deg);
+    opacity: 0.8;
+    z-index: 1;
+    animation: cair 10s infinite linear;
+  }
+  
+  .petala:nth-child(1) {
+    top: -20px;
+    left: 10%;
+    animation-delay: 0s;
+  }
+  
+  .petala:nth-child(2) {
+    top: -50px;
+    left: 30%;
+    animation-delay: 2s;
+  }
+  
+  .petala:nth-child(3) {
+    top: -30px;
+    left: 50%;
+    animation-delay: 4s;
+  }
+  
+  .petala:nth-child(4) {
+    top: -80px;
+    left: 70%;
+    animation-delay: 1s;
+  }
+  
+  .petala:nth-child(5) {
+    top: -40px;
+    left: 90%;
+    animation-delay: 3s;
+  }
+  
+  .petala:nth-child(6) {
+    top: -60px;
+    left: 20%;
+    animation-delay: 5s;
+  }
+  
+  .petala:nth-child(7) {
+    top: -90px;
+    left: 60%;
+    animation-delay: 6s;
+  }
+  
+  .petala:nth-child(8) {
+    top: -120px;
+    left: 80%;
+    animation-delay: 7s;
+  }
+
+  .petala:nth-child(9) {
+    top: -120px;
+    left: 80%;
+    animation-delay: 7s;
+  }
+  
+  .petala:nth-child(10) {
+    top: -120px;
+    left: 80%;
+    animation-delay: 7s;
+  }
+
+  .petala:nth-child(11) {
+    top: -120px;
+    left: 50%;
+    animation-delay: 7s;
+  }
+  
+  .petala:nth-child(12) {
+    top: -120px;
+    left: 90%;
+    animation-delay: 7s;
+  }
+  
+  @keyframes cair {
+    0% {
+      transform: translateY(0) rotate(45deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(100vh) rotate(90deg);
+      opacity: 0;
+    }
+  }

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/lista_presente.css">
+  <script src="JavaScript/lista_presente.js"></script>
+  <title>Lista de presente</title>
+</head>
+
+<body>
+  <div class="header">
+    <input class="menu-btn" type="checkbox" id="menu-btn" />
+    <label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
+    <ul class="menu">
+      <li><a href="info.html">Aniversario</a></li>
+      <li><a href="lista_presentes.html">Lista de Presentes</a></li>
+      <li><a href="confirma_presenca.html">Confirmar Presença</a></li>
+
+    </ul>
+  </div>
+
+
+  <div class="aniversario">
+    <div class="text">
+      <p class="titulo">Lista de Presentes </p>
+    </div>
+  </div>
+
+  <section class="categoria">
+    <div class="grid-cards">
+      <div class="card">
+
+        <p> Joias & Acessórios</p>
+      </div>
+      <div class="card">
+        <p>Beleza & Cuidados Pessoais</p>
+      </div>
+      <div class="card">
+
+        <p>Decoração & Quarto</p>
+      </div>
+      <div class="card">
+
+        <p> Esportes & Bem-Estar</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="joias">Joias e Acessorios</p>
+  <div class="container-cards">
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Pulseira Life Infinito em Prata 925</h2>
+      <p>R$ 385,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="reservaModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        <p id="mensagem-modal"></p>
+      </div>
+    </div>
+
+  </div>
+
+   <!--Beleza & Cuidados Pessoais-->
+
+  <p class="joias">Beleza & Cuidados Pessoais</p>
+  <div class="container-cards">
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <div class="c-card">
+      <img src="assets/Anel-Life.jpg" alt="imagem do card">
+      <h2>Anel Life Patuás Coração Paz e Amor em Prata 925 com Pedras Rosa e Incolores</h2>
+      <p>R$ 310,00</p>
+      <div class="c-midias">
+        <button class="cadastro acessar" onclick="acessarItem(this)">
+          <p class="cadas">Acessar</p>
+        </button>
+        <button class="cadastro reservar" onclick="reservarItem(this, 'Anel Life Patuás')">
+          <p class="cadas">Reservar</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="reservaModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="fecharModal()">&times;</span>
+        <p id="mensagem-modal"></p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
